@@ -26,7 +26,7 @@ export function JobCard({ job, index = 0, note }: { job: Job; index?: number; no
       </div>
 
       <Link href={`/jobs/${job.id}`} className="mt-4 block">
-        <h3 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-primary">
+        <h3 className="text-lg font-semibold tracking-tight decoration-border underline-offset-4 group-hover:underline">
           {details.title}
         </h3>
         <p className="mt-0.5 text-sm text-muted-foreground">{details.company}</p>

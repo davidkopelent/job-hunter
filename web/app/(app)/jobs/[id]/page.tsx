@@ -21,7 +21,7 @@ export const metadata: Metadata = { title: "Position — Job Hunter" };
 export default function JobPage({ params }: PageProps<"/jobs/[id]">) {
   return (
     <Page narrow>
-      <Link href="/" className="inline-flex items-center gap-1.5 rounded-full py-1 text-sm text-muted-foreground transition-colors hover:text-primary">
+      <Link href="/" className="inline-flex items-center gap-1.5 rounded-full py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
         <ArrowLeft className="size-3.5" /> Back to jobs
       </Link>
       <Suspense fallback={<p className="mt-6 text-sm text-muted-foreground">Loading position…</p>}>
