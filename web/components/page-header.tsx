@@ -20,7 +20,7 @@ export function PageHeader({
 
 export function EmptyState({ title, body, extra }: { title: string; body: string; extra?: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-primary/20 bg-card/60 px-6 py-16 text-center backdrop-blur-sm">
+    <div className="rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
       <p className="text-xl font-bold tracking-tight">{title}</p>
       <p className="mt-1 text-sm text-muted-foreground">{body}</p>
       {extra && <div className="mt-3 text-xs text-muted-foreground">{extra}</div>}

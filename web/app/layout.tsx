@@ -25,10 +25,20 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // Collapsed by default; the script restores "expanded" before paint, hence suppressHydrationWarning.
     <html
       lang="en"
+      data-sidebar="collapsed"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if (localStorage.getItem("sidebar") === "expanded") document.documentElement.dataset.sidebar = "expanded";`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col">
         {children}
         <Toaster position="bottom-right" mobileOffset={{ bottom: 72 }} />
