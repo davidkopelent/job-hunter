@@ -33,26 +33,27 @@ export function ActiveBottomNav() {
 
 export function SidebarNav({ counts = {}, pathname = null }: { counts?: NavCounts; pathname?: string | null }) {
   return (
-    <nav className="flex flex-col gap-1">
+    <nav className="flex flex-col gap-1 collapsed:gap-4">
       {NAV.map((item) => (
         <Link
           key={item.href}
           href={item.href}
+          title={item.label}
           className={cn(
-            "group/nav flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-sidebar-foreground transition-all hover:bg-sidebar-accent/70",
+            "group/nav flex items-center gap-3 rounded-lg px-3 py-2 text-[15px] text-sidebar-foreground transition-colors hover:bg-sidebar-accent/60 collapsed:justify-center collapsed:px-0 collapsed:py-2.5",
             isActive(item.href, pathname) &&
               "bg-sidebar-accent font-medium text-sidebar-accent-foreground hover:bg-sidebar-accent",
           )}
         >
           <item.icon
-            className={cn("size-4 opacity-60", isActive(item.href, pathname) && "text-primary opacity-100")}
+            className={cn("size-5 opacity-60 collapsed:size-6", isActive(item.href, pathname) && "opacity-100")}
           />
-          {item.label}
+          <span className="collapsed:sr-only">{item.label}</span>
           {counts[item.href] ? (
             <span
               className={cn(
-                "ml-auto rounded-full bg-secondary px-2 py-px text-[11px] font-medium tabular text-muted-foreground",
-                isActive(item.href, pathname) && "bg-primary/10 text-primary",
+                "ml-auto text-[13px] tabular text-muted-foreground collapsed:hidden",
+                isActive(item.href, pathname) && "text-foreground",
               )}
             >
               {counts[item.href]}
@@ -73,11 +74,11 @@ export function BottomNav({ pathname = null }: { pathname?: string | null }) {
           key={item.href}
           href={item.href}
           className={cn(
-            "flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[11px] text-muted-foreground transition-colors active:scale-95",
-            isActive(item.href, pathname) && "bg-primary/10 font-medium text-primary",
+            "flex flex-col items-center gap-1 rounded-full py-2 text-xs text-muted-foreground transition-colors active:scale-95",
+            isActive(item.href, pathname) && "bg-accent font-medium text-foreground",
           )}
         >
-          <item.icon className="size-4" />
+          <item.icon className="size-5" />
           {item.label}
         </Link>
       ))}

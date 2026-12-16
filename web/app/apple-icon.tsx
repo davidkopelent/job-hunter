@@ -7,10 +7,11 @@ export const contentType = "image/png";
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "center", justifyContent: "center", background: "#0000ff" }}>
-        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <path d="M22 12h-4M6 12H2M12 6V2M12 22v-4" />
+      <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "center", justifyContent: "center", background: "#18181b" }}>
+        <svg width="140" height="140" viewBox="4 4 24 24">
+          <circle cx="16" cy="16" r="9.5" fill="none" stroke="#fff" strokeWidth="2" />
+          <path d="M16 16V8.5A7.5 7.5 0 0 1 23.5 16Z" fill="#fff" />
+          <circle cx="11.5" cy="19.5" r="1.75" fill="#fff" />
         </svg>
       </div>
     ),

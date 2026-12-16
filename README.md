@@ -6,6 +6,8 @@ It's a tool I use during my own job search. Under the hood: source-specific inge
 
 The guiding principle is **high signal > complete coverage**: a small stream of relevant jobs beats every job on the internet.
 
+![The feed: jobs ranked by match score, with filters and Save / Mark as applied / Dismiss actions](docs/feed.png)
+
 ## Architecture
 
 ```mermaid
