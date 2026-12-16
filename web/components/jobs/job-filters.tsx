@@ -12,10 +12,10 @@ const WORK_STYLE_LABELS: Record<string, string> = { remote: "Remote", hybrid: "H
 const chip = (active: boolean) =>
   cn(
     "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-card px-3.5 text-[13px] font-medium shadow-[var(--shadow-card)] transition-colors hover:bg-accent",
-    active && "bg-primary/[0.06] text-primary ring-1 ring-primary/25 hover:bg-primary/10",
+    active && "bg-accent shadow-[0_0_0_1px_var(--color-ring)]",
   );
 
-const option = "flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-sm hover:bg-accent [&_svg]:text-primary";
+const option = "flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-sm hover:bg-accent [&_svg]:text-foreground";
 
 // Filters live in the URL (?q=&ws=&min=&sort=); the feed page reads them on the server.
 export function JobFilters() {

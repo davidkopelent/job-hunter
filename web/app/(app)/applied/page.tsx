@@ -46,7 +46,7 @@ async function Applications() {
             {jobs.map((job) => (
               <li key={job.id} className="flex flex-col gap-3 p-4 transition-colors hover:bg-accent/40 sm:flex-row sm:items-center md:px-5">
                 <div className="min-w-0 flex-1">
-                  <Link href={`/jobs/${job.id}`} className="font-medium transition-colors hover:text-primary">
+                  <Link href={`/jobs/${job.id}`} className="font-medium decoration-border underline-offset-4 hover:underline">
                     {job.job_details!.title} <span className="text-muted-foreground">— {job.job_details!.company}</span>
                   </Link>
                   <p className="mt-0.5 text-xs text-muted-foreground">
@@ -60,7 +60,7 @@ async function Applications() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Open listing"
-                    className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                    className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
                     <ArrowUpRight className="size-4" />
                   </a>
