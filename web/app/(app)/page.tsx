@@ -57,10 +57,10 @@ async function Summary() {
 async function Stats() {
   const stats = await getStats();
   const cells: [string, number, string][] = [
-    ["New", stats.new, "bg-primary"],
+    ["New", stats.new, "bg-foreground"],
     ["Relevant", stats.relevant, "bg-success"],
     ["Saved", stats.saved, "bg-warning"],
-    ["Applied", stats.applied, "bg-[#0096ff]"],
+    ["Applied", stats.applied, "bg-link"],
   ];
   return (
     <div className="mt-6 grid grid-cols-4 gap-2 md:gap-3">

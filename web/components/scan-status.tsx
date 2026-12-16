@@ -31,19 +31,21 @@ export async function ScanStatus({ compact = false }: { compact?: boolean }) {
   await connection();
   const lastChecked = await getLastChecked();
   const state = scanState(lastChecked);
+  const last = lastChecked ? `Last scan ${formatMinutes(minutesAgo(lastChecked))} ago` : "No scan yet";
 
+  // In the collapsed sidebar only the dot shows; the title keeps the details on hover.
   return (
-    <div className="text-xs">
+    <div className="text-xs" title={`${LABEL[state]} · ${last}`}>
       <div className="flex items-center gap-2 font-medium">
         <span className="relative flex size-2">
           <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-50", TONE[state])} />
           <span className={cn("relative inline-flex size-2 rounded-full", TONE[state])} />
         </span>
-        {LABEL[state]}
+        <span className="collapsed:sr-only">{LABEL[state]}</span>
       </div>
       {!compact && (
-        <div className="mt-1 space-y-0.5 pl-4 text-muted-foreground">
-          <div>{lastChecked ? `Last scan ${formatMinutes(minutesAgo(lastChecked))} ago` : "No scan yet"}</div>
+        <div className="mt-1 space-y-0.5 pl-4 text-muted-foreground collapsed:hidden">
+          <div>{last}</div>
           <div>Next scan in {formatMinutes(minutesUntilNextScan())}</div>
         </div>
       )}
